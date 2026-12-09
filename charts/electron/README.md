@@ -44,7 +44,7 @@ Where the model is kept decides how often it is downloaded. Set `engines.storage
 
 The shared volume's file locks must work, so not NFS mounted with `nolock`. Whatever the mode, the engines on a node load one at a time (`engines.loadLock`), so a node never needs the loading RAM twice at once; nodes load in parallel.
 
-`node` mode, the load lock and the router's session handover use directories on the node (hostPath), and short init steps that run as root to hand them to their user. Where your cluster's policy forbids that (Pod Security `restricted`), use `perEngine` or `shared` with `engines.loadLock.enabled: false` and `router.sessionHandover.enabled: false`, and give each node room for every engine on it loading at once. On an NFS export with `root_squash` (the default), the init step can't hand over the shared volume: export it with the engine's user (uid 10001) owning the directory.
+Each engine pod runs a short setup step as root that prepares its storage for the engine's user, and `node` mode, the load lock and the router's session handover use directories on the node (hostPath). The namespace therefore needs Pod Security `baseline` or `privileged`; `restricted` is not supported. On an NFS export with `root_squash` (the default), the init step can't hand over the shared volume: export it with the engine's user (uid 10001) owning the directory.
 
 A StatefulSet's volume claims can't be edited in place, so `engines.storage.perEngine.*` and `licenseProxy.storage.*` are fixed once installed; to change them, delete the StatefulSet (its volumes stay), then upgrade.
 

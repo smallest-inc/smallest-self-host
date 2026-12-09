@@ -18,7 +18,7 @@ Usage: ./electron <command>
   status     show the API address and each engine's state
   test       send a test request through the API
   logs       follow the logs (./electron logs engine-0 for one engine)
-  upgrade    move to the latest release, or to the one named (./electron upgrade 1.0)
+  upgrade    move to the latest release, or to the one named (./electron upgrade 1.0.0)
   stop       stop Electron; the model and its cache are kept
 
 Run ./electron <command> --help for one command's details and options.
@@ -591,13 +591,13 @@ cmd_upgrade() {
   from=$(env_get ELECTRON_VERSION)
   [[ -f .upgrading ]] && from=$(sed -n 's/^from=//p' .upgrading)
   if [[ -n $want ]]; then
-    [[ $want =~ ^[0-9]+(\.[0-9]+){0,2}$ ]] || die "A version is numbers and dots, like 1.1."
+    [[ $want =~ ^[0-9]+(\.[0-9]+){0,2}$ ]] || die "A version is three numbers, like 1.1.0."
     ref=$want
     while [[ ${ref//[^.]/} != .. ]]; do ref+=.0; done
     ref=electron-$ref label="release $want"
   else
     ref=$(latest_release) && [[ -n $ref ]] ||
-      die "Couldn't find the latest release." "Check that this server reaches api.github.com, or name a version: ./electron upgrade 1.1"
+      die "Couldn't find the latest release." "Check that this server reaches api.github.com, or name a version: ./electron upgrade 1.1.0"
   fi
   printf '%sElectron upgrade%s from %s\n' "$B" "$N" "$from"
 

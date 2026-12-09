@@ -14,10 +14,10 @@ Electron, smallest.ai's voice-agent LLM, on one GPU server. It serves the OpenAI
 
 ## Install
 
-Get this folder at a release, then run setup in it:
+Get this folder at a release (the release's version, like `1.0.0`), then run setup in it:
 
 ```bash
-git clone --depth 1 --branch electron-<version> https://github.com/smallest-inc/smallest-self-host.git
+git clone --depth 1 --branch electron-1.0.0 https://github.com/smallest-inc/smallest-self-host.git
 cd smallest-self-host/config/electron
 ./electron setup
 ```
@@ -43,7 +43,7 @@ Point any OpenAI client at the server:
 | `./electron status` | The API address and each engine's state; a problem shows its reason. `--watch` keeps it live. |
 | `./electron test` | Send a test request through the API. |
 | `./electron logs` | Follow the logs; `./electron logs engine-0` for one engine. |
-| `./electron upgrade` | Move to the latest release; `./electron upgrade 1.0` moves to that one, to go back. |
+| `./electron upgrade` | Move to the latest release; `./electron upgrade 1.0.0` moves to that one, to go back. |
 | `./electron stop` | Stop. The model and its cache are kept, so the next start is quicker. |
 
 `./electron <command> --help` shows a command's options, such as `setup --gpus 0,1` to use only some GPUs and `setup --yes` for scripted installs. It is all plain Docker Compose underneath: `docker compose ps`, `logs` and `down` work too. Never `down -v`: it deletes the model and the licence volume, which holds usage not yet billed.
@@ -60,7 +60,7 @@ It downloads the newest release's files into this folder, shows what the release
 - the engines, when the release has a new engine or model: a new model is downloaded first while the engines keep serving, then the engines reload one at a time, each waiting for the one before to serve again (with one engine, the API pauses while it reloads)
 - the license-proxy, when the release has a new one, in seconds; serving carries on
 
-If an upgrade stops partway (a download fails, an engine doesn't come back), fix the cause and run the same command again: it finishes what it hadn't restarted. To go back, name the version you were on: `./electron upgrade 1.0`. The model you were on is kept on disk, so going back doesn't download it again. The releases and their notes are at https://github.com/smallest-inc/smallest-self-host/releases.
+If an upgrade stops partway (a download fails, an engine doesn't come back), fix the cause and run the same command again: it finishes what it hadn't restarted. To go back, name the version you were on: `./electron upgrade 1.0.0`. The model you were on is kept on disk, so going back doesn't download it again. The releases and their notes are at https://github.com/smallest-inc/smallest-self-host/releases.
 
 ## When something is wrong
 
