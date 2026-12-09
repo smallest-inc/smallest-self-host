@@ -30,7 +30,7 @@ helm install electron smallest-self-host/electron -n electron --create-namespace
 
 The first start downloads the model and loads it, which takes 15 to 20 minutes. The notes Helm prints show how to watch it, read your API key, and send a first request; `helm test electron -n electron` sends one.
 
-Your apps call `http://electron-router.electron.svc:8000/v1/chat/completions` with `Authorization: Bearer <API key>`, as they would the OpenAI API, with `"model": "electron"`.
+Your apps call `http://electron-router.electron.svc:8000/v1/chat/completions` with `Authorization: Bearer <API key>`, as they would the OpenAI API, with `"model": "electron-v1"`.
 
 ## Storage
 

@@ -123,7 +123,7 @@ build_of() {
   esac
 }
 
-RELEASE_KEYS=(ELECTRON_VERSION ELECTRON_ENGINE_IMAGE ELECTRON_ROUTER_IMAGE ELECTRON_LICENSE_PROXY_IMAGE)
+RELEASE_KEYS=(ELECTRON_VERSION ELECTRON_MODEL ELECTRON_ENGINE_IMAGE ELECTRON_ROUTER_IMAGE ELECTRON_LICENSE_PROXY_IMAGE)
 release_lines() {
   local k
   for k in "${RELEASE_KEYS[@]}"; do echo "$k=$(release_get "$k" "$1")"; done
@@ -520,11 +520,11 @@ cmd_test() {
   [[ -n $ready ]] || die "No engine is ready yet." "./electron status shows their progress."
   printf '%sSending a test request through the API%s\n\n' "$B" "$N"
   local result
-  result=$(compose exec -T "$ready" python3 -c '
-import json, sys, time, urllib.request as u, urllib.error
+  result=$(compose exec -T -e MODEL="$(env_get ELECTRON_MODEL)" "$ready" python3 -c '
+import json, os, sys, time, urllib.request as u, urllib.error
 key = sys.stdin.read().strip()
 def ask(k):
-    body = {"model": "electron", "max_tokens": 60,
+    body = {"model": os.environ["MODEL"], "max_tokens": 60,
             "messages": [{"role": "user", "content": "Say hello in one short sentence."}]}
     h = {"Content-Type": "application/json"}
     if k:
@@ -548,7 +548,7 @@ print(ask("")[0])
   echo "From your apps, use the OpenAI API with:"
   hint "base URL  $(api_url)"
   hint "API key   ELECTRON_API_KEY in .env"
-  hint "model     electron"
+  hint "model     $(env_get ELECTRON_MODEL)"
 }
 
 cmd_logs() { need_setup; compose logs -f --tail 100 "$@"; }
@@ -617,6 +617,7 @@ cmd_upgrade() {
   local resume="" model=""
   [[ -f .upgrading ]] && resume=1
   local -a changes=()
+  new ELECTRON_MODEL && changes+=("model name: becomes $(sed -n 's/^ELECTRON_MODEL=//p' "$stage/release.lines"); your apps must send that name")
   new ELECTRON_ROUTER_IMAGE && changes+=("router: a new router; it finishes the replies in progress, then the API pauses for a few seconds")
   new ELECTRON_ENGINE_IMAGE && changes+=("engines: a new engine, model or settings; each engine reloads in turn, after any new model is downloaded")
   new ELECTRON_LICENSE_PROXY_IMAGE && changes+=("license-proxy: a new license-proxy; it restarts in seconds and serving carries on")

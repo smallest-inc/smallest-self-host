@@ -11,7 +11,7 @@ What an engine is doing (waiting for the licence, downloading, loading):
 Your API key:
   kubectl -n {{ .Release.Namespace }} get secret {{ include "electron.keysSecret" . }} -o jsonpath='{.data.api-key}' | base64 -d; echo
 
-The API, from inside the cluster:
+The API, from inside the cluster, with model "{{ include "electron.model" . }}":
   http://{{ .Release.Name }}-router.{{ .Release.Namespace }}.svc:{{ .Values.router.service.port }}/v1
 {{- if .Values.router.ingress.enabled }}
 and through the Ingress at {{ .Values.router.ingress.host | default "your ingress address" }}.

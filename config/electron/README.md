@@ -1,6 +1,6 @@
 # Electron with Docker Compose
 
-Electron, smallest.ai's voice-agent LLM, on one GPU server. It serves the OpenAI-compatible Chat Completions API (`model: "electron"`) from one port: a router in front of one engine per GPU. Prompts and answers stay on your server.
+Electron, smallest.ai's voice-agent LLM, on one GPU server. It serves the OpenAI-compatible Chat Completions API (`model: "electron-v1"`) from one port: a router in front of one engine per GPU. Prompts and answers stay on your server.
 
 ## Before you start
 

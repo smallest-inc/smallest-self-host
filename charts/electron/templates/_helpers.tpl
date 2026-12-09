@@ -40,6 +40,10 @@ http://{{ .Release.Name }}-license-proxy:6699
 {{- (include "electron.release" . | fromJson).version -}}
 {{- end }}
 
+{{- define "electron.model" -}}
+{{- required "release.json names no model: install a published Electron chart" (include "electron.release" . | fromJson).model -}}
+{{- end }}
+
 {{- define "electron.initImage" -}}
 {{- with .Values.images.registry }}{{ trimSuffix "/" . }}/{{ base $.Values.images.init }}{{ else }}{{ .Values.images.init }}{{ end -}}
 {{- end }}

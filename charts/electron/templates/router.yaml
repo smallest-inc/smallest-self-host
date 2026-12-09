@@ -167,6 +167,8 @@ spec:
                 secretKeyRef:
                   name: {{ include "electron.keysSecret" . }}
                   key: vllm-api-key
+            - name: MODEL_NAME
+              value: {{ include "electron.model" . | quote }}
             - name: LICENSE_PROXY_URL
               value: {{ include "electron.licenseProxyURL" . }}
             {{- if $kube }}

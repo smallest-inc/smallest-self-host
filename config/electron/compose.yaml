@@ -18,6 +18,7 @@ services:
       ENVIRONMENT: on-prem
       API_KEY: ${ELECTRON_API_KEY:?run ./electron setup first}
       VLLM_API_KEY: ${ELECTRON_VLLM_API_KEY:?run ./electron setup first}
+      MODEL_NAME: ${ELECTRON_MODEL:?run ./electron setup first}
       LICENSE_PROXY_URL: http://license-proxy:6699
       SICK_AFTER: "0"
       UPSTREAM_RESPONSE_HEADER_TIMEOUT: 10m
