@@ -1,0 +1,9 @@
+{
+  "version": "0.1.0",
+  "model": "electron-v1",
+  "images": {
+    "engine": "quay.io/smallestinc/electron-engine:0.1.0@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "license-proxy": "quay.io/smallestinc/license-proxy@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "router": "quay.io/smallestinc/electron-router:0.1.0@sha256:0000000000000000000000000000000000000000000000000000000000000000"
+  }
+}
