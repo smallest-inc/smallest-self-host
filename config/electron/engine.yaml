@@ -16,5 +16,5 @@ services:
     tmpfs:
       - /run/electron:size=${ELECTRON_RAM_SIZE},uid=10001,gid=10001,mode=0700
     shm_size: 16gb
-    stop_grace_period: 2m
+    stop_grace_period: 3m
     logging: *logging

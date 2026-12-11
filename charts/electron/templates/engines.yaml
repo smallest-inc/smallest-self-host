@@ -67,7 +67,7 @@ spec:
       affinity:
         {{- toYaml . | nindent 8 }}
       {{- end }}
-      terminationGracePeriodSeconds: 120
+      terminationGracePeriodSeconds: 180
       initContainers:
         - name: directories
           image: {{ include "electron.image" (dict "root" . "name" "engine") }}
